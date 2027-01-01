@@ -1,0 +1,19 @@
+@page{size:A4;margin:18mm 17mm}
+*{box-sizing:border-box}
+body{margin:0;color:#202b3c;font:10.5pt/1.65 Arial,Helvetica,sans-serif}
+.top{border-bottom:3px solid #465bd0;padding:0 0 18px;margin-bottom:26px}
+.brand{font-size:9pt;font-weight:700;letter-spacing:2px;color:#465bd0;text-transform:uppercase}
+.kicker{font-size:8pt;letter-spacing:1.5px;color:#65718a;font-weight:bold;margin-top:28px}
+.title{font-size:29pt;line-height:1.15;letter-spacing:-.7px;margin:7px 0 13px;color:#172033}
+.meta{display:flex;gap:30px;color:#667085;font-size:9pt}
+.meta b{display:block;color:#273449;font-size:9pt;margin-top:3px}
+.intro{background:#f3f5ff;border-left:3px solid #465bd0;padding:14px 17px;margin:22px 0 24px;page-break-inside:avoid}
+.greeting{font-weight:bold;margin:0 0 5px}
+.intro p{margin:0}
+.section{margin:0 0 17px;page-break-inside:avoid}
+.section h2{font-size:10pt;letter-spacing:1.1px;color:#465bd0;margin:0 0 5px;padding-bottom:5px;border-bottom:1px solid #e3e7ef}
+.section p{margin:0;white-space:normal;overflow-wrap:anywhere}
+.footer{border-top:1px solid #e3e7ef;margin-top:30px;padding-top:10px;color:#8a93a3;font-size:8pt;display:flex;justify-content:space-between}
+.signature{margin-top:25px;font-weight:bold}
+.signature span{display:block;font-weight:normal;color:#667085;margin-top:3px}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
