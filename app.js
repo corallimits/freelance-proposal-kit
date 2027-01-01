@@ -29,6 +29,7 @@ $("print").addEventListener("click",()=>{
  const sections=[];let current=null;
  for(let i=5;i<lines.length;i++){
   const line=lines[i];if(!line)continue;
+  if(line==="Best regards,")break;
   if(sectionNames.has(line)){if(current)sections.push(current);current={title:line,body:[]};}
   else if(current)current.body.push(line);
  }
@@ -39,8 +40,9 @@ $("print").addEventListener("click",()=>{
  const author=value("name");
  const today=new Intl.DateTimeFormat(undefined,{year:"numeric",month:"long",day:"numeric"}).format(new Date());
  const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(projectName)+' — Proposal</title><link rel="stylesheet" href="/print.css"></head><body><header class="top"><div class="brand">Proposal Kit</div><div class="kicker">PROJECT PROPOSAL</div><h1 class="title">'+escapeHtml(projectName)+'</h1><div class="meta"><div>PREPARED FOR<b>'+escapeHtml(client||"Client")+'</b></div><div>PREPARED BY<b>'+escapeHtml(author||"Your name")+'</b></div><div>DATE<b>'+escapeHtml(today)+'</b></div></div></header><div class="intro"><p class="greeting">'+escapeHtml(greeting)+'</p><p>'+escapeHtml(intro)+'</p></div>'+body+'<div class="signature">Best regards,<span>'+escapeHtml(author||"Your name")+'</span></div><footer class="footer"><span>CONFIDENTIAL PROJECT PROPOSAL</span><span>Prepared with Proposal Kit</span></footer></body></html>'
- const w=window.open("","_blank");if(!w){$("status").textContent="Allow pop-ups to print or save as PDF.";return}
- w.addEventListener("load",()=>{w.focus();w.print()},{once:true});
+ const w=window.open("","_blank");if(!w){$("status").textContent="Your browser blocked the proposal window. Allow pop-ups for this site, then try again.";return}
  w.document.open();w.document.write(html);w.document.close();
- $("status").textContent="Formatted proposal opened. Choose “Save as PDF” in the print dialog.";
+ w.addEventListener("load",()=>{w.focus();w.print()},{once:true});
+ setTimeout(()=>{try{w.focus();w.print()}catch{}},700);
+ $("status").textContent="Your print dialog is opening. Choose “Save as PDF”, then select a folder on your PC.";
 });
