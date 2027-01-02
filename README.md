@@ -8,6 +8,7 @@ A free, responsive browser tool for drafting freelance project proposals and cli
 - Starter templates for website projects, bug fixing, and landing pages.
 - Editable proposal covering project understanding, approach, scope, deliverables, timeline, pricing, payment terms, assumptions, and portfolio link.
 - Professional, friendly, and concise writing tones.
+- Proposal inputs and generated drafts automatically save in browser local storage on the same device.
 - Copy, download as text, and print/save as PDF.
 - Responsive layout for desktop and mobile.
 - No account, backend, analytics, or proposal-data submission required.
@@ -16,10 +17,10 @@ A free, responsive browser tool for drafting freelance project proposals and cli
 No build step or dependencies are required. Clone or download this repository, then open `index.html` in a modern browser.
 
 ## Deploy
-The project is a static site and can be deployed to Vercel or another static hosting provider. The included `vercel.json` configures security headers, including a Content Security Policy with hashes matching the inline CSS and JavaScript in `index.html`.
+The project is a static site and can be deployed to Vercel or another static hosting provider. The included `vercel.json` configures security headers and a same-origin Content Security Policy for the app's local assets.
 
 ## Privacy
-Proposal content is generated in the browser. This app does not send form values to a server or store them in an app database. Hosting providers may process normal request logs. Avoid entering confidential client information on shared devices.
+Proposal content is generated and stored in the browser on the same device. It is not sent to an app backend. Drafts are not synced between devices and may be lost if browser site data is cleared. Hosting providers may process normal request logs. Avoid entering confidential client information on shared devices.
 
 ## Limitations
 This is a drafting aid, not a legal, tax, or financial service. It does not verify client information, prices, timelines, or contractual enforceability. Review the output and agree formal terms with the client before starting work.
