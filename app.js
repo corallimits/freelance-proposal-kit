@@ -70,6 +70,48 @@ function generate() {
 
 $("proposal-form").addEventListener("submit", event => { event.preventDefault(); generate(); });
 restoreDraft();
+const starterTemplates = {
+  website: {
+    project: "Business website design and development",
+    problem: "The business needs a clear, professional website that explains its services and helps visitors get in touch.",
+    solution: "I will plan and build a responsive website with clear navigation, service information, and prominent contact options.",
+    scope: "Confirm requirements; create page structure and visual direction; build responsive pages; add contact details; test on common screen sizes.",
+    deliverables: "Responsive website; agreed page content and layouts; contact section; handover notes.",
+    timeline: "2–3 weeks",
+    validity: "14 days",
+    payment: "50% to begin, 50% after approval"
+  },
+  bugfix: {
+    project: "Website bug fixing and quality improvements",
+    problem: "The existing website has issues affecting usability, reliability, or display across devices.",
+    solution: "I will review the reported issues, identify their causes, implement focused fixes, and verify the affected flows.",
+    scope: "Review supplied bug reports; reproduce issues; fix agreed items; test affected pages and responsive layouts; provide a short change summary.",
+    deliverables: "Agreed bug fixes; tested updated pages; summary of changes and any remaining known issues.",
+    timeline: "3–5 business days",
+    validity: "14 days",
+    payment: "Payment on completion of the agreed fixes"
+  },
+  landing: {
+    project: "Landing page design and development",
+    problem: "The campaign needs a focused page that communicates its offer clearly and guides visitors toward one primary action.",
+    solution: "I will create a responsive landing page with a clear message, supporting sections, and a visible call to action.",
+    scope: "Confirm audience and goal; structure the content; build the page; add the primary call to action; test mobile and desktop layouts.",
+    deliverables: "One responsive landing page; agreed content sections; call-to-action links; handover notes.",
+    timeline: "1–2 weeks",
+    validity: "14 days",
+    payment: "50% to begin, 50% after delivery"
+  }
+};
+$("apply-template").addEventListener("click", () => {
+  const template = starterTemplates[$("starter-template").value];
+  if (!template) {
+    $("status").textContent = "Choose a template first.";
+    return;
+  }
+  Object.entries(template).forEach(([id, text]) => { $(id).value = text; });
+  saveDraft();
+  $("status").textContent = "Template added. Edit the example details to match the real project.";
+});
 [...fields, "tone", "result", "cover"].forEach(id => {
   $(id).addEventListener("input", saveDraft);
   $(id).addEventListener("change", saveDraft);
